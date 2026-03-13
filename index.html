@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>to do app</title>
+    <style>
+    body{
+        margin: 0;
+        padding: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+    }
+
+    div{
+        background: white;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        text-align: center;
+        width: 320px;
+        animation: fadeIn 0.8s ease;
+    }
+
+    h2{
+        margin-bottom: 15px;
+        color: #333;
+    }
+
+    input{
+        padding: 10px;
+        width: 65%;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        outline: none;
+        transition: 0.3s;
+    }
+
+    input:focus{
+        border-color: #667eea;
+        box-shadow: 0 0 5px rgba(102,126,234,0.5);
+    }
+
+    button{
+        padding: 10px 14px;
+        border: none;
+        background: #667eea;
+        color: white;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover{
+        background: #5a67d8;
+        transform: scale(1.05);
+    }
+
+    ul{
+        list-style: none;
+        padding: 0;
+        margin-top: 20px;
+    }
+
+    li{
+        background: #f4f4f4;
+        padding: 10px;
+        margin-top: 10px;
+        border-radius: 8px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        animation: slideIn 0.4s ease;
+        transition: 0.3s;
+    }
+
+    li:hover{
+        transform: scale(1.03);
+    }
+
+    li button{
+        background: #ff4d4d;
+        padding: 6px 10px;
+        font-size: 12px;
+        border-radius: 5px;
+    }
+
+    li button:hover{
+        background: #e60000;
+        transform: scale(1.1);
+    }
+
+    /* Animations */
+    @keyframes fadeIn{
+        from{
+            opacity: 0;
+            transform: translateY(-20px);
+        }
+        to{
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes slideIn{
+        from{
+            opacity: 0;
+            transform: translateX(-20px);
+        }
+        to{
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+</style>
+</head>
+<body>
+    <div>
+    <h2>to do list</h2>
+    <input type="text" id="taskinput" placeholder="enter task">
+    <button onclick="addtask()">add</button>
+    <ul id="tasklist"></ul>
+
+    <script>
+        function addtask(){
+            let task=document.getElementById("taskinput").value;
+            if(task===""){
+            alert("please enter a task");
+        return;
+        }
+        let li=document.createElement("li");
+        li.innerHTML=task;
+        let deletebtn=document.createElement("button");
+        deletebtn.innerHTML="delete";
+
+        deletebtn.onclick=function(){
+            li.remove();
+        };
+        li.appendChild(deletebtn);
+
+        document.getElementById("tasklist").appendChild(li);
+          document.getElementById("taskinput").value="";
+    }
+    </script>
+    </div>
+</body>
+</html>
